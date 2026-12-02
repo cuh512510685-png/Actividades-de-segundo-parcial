@@ -1,0 +1,39 @@
+@startuml
+title Patrones aplicados a Berserker
+package Prototype {
+ interface PrototipoPrenda
+ class Camiseta
+ PrototipoPrenda <|.. Camiseta
+}
+package "Dependency Injection" {
+ interface RepositorioPrendas
+ class RepositorioMemoria
+ class ServicioInventario
+ RepositorioPrendas <|.. RepositorioMemoria
+ ServicioInventario --> RepositorioPrendas : recibe
+}
+package "Static Factory Method" {
+ class Prenda
+}
+package "Simple Factory" {
+ interface PrendaSimple
+ class FabricaPrendas
+ FabricaPrendas ..> PrendaSimple : crea
+}
+package "Object Pool" {
+ class PoolBolsas
+ class BolsaEmpaque
+ PoolBolsas o-- BolsaEmpaque
+}
+package "Lazy Initialization" {
+ class Catalogo
+}
+package Multiton {
+ class ConfiguracionTienda
+}
+package "Service Locator" {
+ class LocalizadorServicios
+ interface ServicioVentas
+ LocalizadorServicios ..> ServicioVentas : localiza
+}
+@enduml
