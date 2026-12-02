@@ -1,0 +1,17 @@
+@startuml
+title Secuencia - Clonar camiseta Berserker
+actor Cliente
+participant "Prototipo Camiseta" as Prototipo
+participant "Copia Camiseta" as Copia
+Cliente -> Prototipo : clonar()
+activate Prototipo
+Prototipo -> Copia : new Camiseta(modelo, detalles)
+note right of Copia : La lista de detalles se copia
+para evitar compartir estado mutable.
+Copia --> Prototipo : nueva instancia
+deactivate Prototipo
+Prototipo --> Cliente : prototipo original
+Cliente -> Copia : agregarDetalle("personalizada")
+Cliente -> Prototipo : mostrar detalles
+Prototipo --> Cliente : detalles originales intactos
+@enduml
