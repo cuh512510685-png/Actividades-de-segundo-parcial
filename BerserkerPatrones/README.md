@@ -106,3 +106,17 @@ Los diagramas de clases y secuencia están en formato SVG dentro de `docs/uml/es
 Adapter, Decorator y Composite son patrones estructurales GoF. Business Delegate, Role Object y Extension Object son patrones estructurales complementarios y no pertenecen al catálogo clásico de 23 patrones GoF.
 
 Consulta `docs/flujo_agentico_estructurales.md` para el objetivo, entradas, etapas, agentes, archivos generados y validación humana.
+
+
+### Detalle del caso Adapter (criterio de aceptación)
+
+**Incompatibilidad resuelta:** la tienda necesita procesar un `Pedido` con código de producto, cantidad y total expresado en pesos (`BigDecimal`). El proveedor existente `SistemaCobroAntiguo` no ofrece esa interfaz: recibe un SKU, unidades y el importe entero en centavos. El proveedor se conserva sin modificaciones.
+
+**Responsabilidades:**
+- **Cliente (`ClienteTienda`):** utiliza únicamente la interfaz objetivo `ProcesadorPago` y entrega el pedido. No conoce la clase incompatible.
+- **Adaptador (`PasarelaPagoAdapter`):** implementa `ProcesadorPago`, recibe el proveedor antiguo, normaliza el SKU, convierte pesos a centavos y delega la operación.
+- **Proveedor (`SistemaCobroAntiguo`):** ejecuta el cobro con su contrato original; no conoce al cliente ni al adaptador.
+
+**Ejecución demostrativa:** el método `main` crea el proveedor, lo envuelve con el adaptador y entrega un pedido por medio de `ClienteTienda`. La consola muestra el SKU normalizado, la cantidad y los centavos recibidos por el proveedor.
+
+**Limitación principal:** cada diferencia de interfaz debe traducirse y mantenerse en el adaptador. Si el proveedor cambia su contrato o aparecen muchos casos especiales, la capa de adaptación puede crecer y requerir pruebas adicionales.
