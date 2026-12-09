@@ -35,3 +35,74 @@ Cada ejemplo está separado en su propio paquete y contiene una clase ejecutable
 
 ## Flujo agéntico
 Consulta [docs/flujo_agentico.md](docs/flujo_agentico.md) para ver el proceso de análisis, diseño, implementación y validación.
+
+# Patrones estructurales GoF y complementarios
+
+Se agregaron seis casos de uso independientes en Java para el proyecto Berserker:
+
+| Patrón | Caso de uso |
+|---|---|
+| Adapter | Integra un proveedor de cobro antiguo cuya interfaz usa SKU, unidades y centavos. El cliente depende de `ProcesadorPago`; el adaptador traduce los datos y delega sin modificar al proveedor. |
+| Decorator | Añade estampado y empaque premium a una camiseta, incluyendo sus costos. |
+| Composite | Agrupa productos y paquetes de prendas bajo una interfaz común y calcula el total. |
+| Business Delegate | El cliente web envía pedidos mediante un delegado que selecciona el servicio de negocio. |
+| Role Object | Un usuario puede asumir roles de vendedor y administrador. |
+| Extension Object | Una prenda recibe extensiones opcionales de garantía e instrucciones de cuidado. |
+
+## Estructura adicional
+
+```text
+src/com/berserker/
+  adapter/
+  decorator/
+  composite/
+  businessdelegate/
+  roleobject/
+  extensionobject/
+docs/
+  flujo_agentico_estructurales.md
+  uml/estructurales/
+    adapter_clases.svg
+    adapter_secuencia.svg
+    decorator_clases.svg
+    decorator_secuencia.svg
+    composite_clases.svg
+    composite_secuencia.svg
+    businessdelegate_clases.svg
+    businessdelegate_secuencia.svg
+    roleobject_clases.svg
+    roleobject_secuencia.svg
+    extensionobject_clases.svg
+    extensionobject_secuencia.svg
+  infografia_patrones_estructurales.pdf
+```
+
+## Requisitos y ejecución
+
+- JDK 17 o superior.
+- Desde la raíz del repositorio, compilar todos los ejemplos:
+
+```bash
+javac -d out $(find BerserkerPatrones/src -name "*.java")
+```
+
+- Ejecutar cada caso:
+
+```bash
+java -cp out com.berserker.adapter.PruebaAdapter
+java -cp out com.berserker.decorator.PruebaDecorator
+java -cp out com.berserker.composite.PruebaComposite
+java -cp out com.berserker.businessdelegate.PruebaBusinessDelegate
+java -cp out com.berserker.roleobject.PruebaRoleObject
+java -cp out com.berserker.extensionobject.PruebaExtensionObject
+```
+
+## Diagramas e infografía
+
+Los diagramas de clases y secuencia están en formato SVG dentro de `docs/uml/estructurales/`. La infografía PDF reúne definición, funcionamiento, cuándo usar cada patrón, ventajas y limitaciones.
+
+## Alcance de los patrones
+
+Adapter, Decorator y Composite son patrones estructurales GoF. Business Delegate, Role Object y Extension Object son patrones estructurales complementarios y no pertenecen al catálogo clásico de 23 patrones GoF.
+
+Consulta `docs/flujo_agentico_estructurales.md` para el objetivo, entradas, etapas, agentes, archivos generados y validación humana.
