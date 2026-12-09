@@ -1,0 +1,130 @@
+%PDF-1.4
+%âãÏÓ
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+3 0 obj
+<< /Length 1862 >>
+stream
+q
+0.96 0.97 0.99 rg
+0 0 595 842 re f
+Q
+0.08 0.20 0.34 rg
+BT
+/F2 22 Tf
+50 790 Td
+(INFOGRAFIA - PATRONES ESTRUCTURALES) Tj
+ET
+0.08 0.35 0.48 rg
+BT
+/F1 12 Tf
+50 765 Td
+(Proyecto academico: tienda deportiva Berserker | Java) Tj
+ET
+0.08 0.35 0.48 rg
+BT
+/F2 14 Tf
+50 715 Td
+(ADAPTER) Tj
+ET
+0.12 0.16 0.22 rg
+BT
+/F1 10 Tf
+50 693 Td
+(Traduce una interfaz incompatible para reutilizar un proveedor. Úsalo al integrar legado. Ventaja: desacoplamiento. Límite: capa extra.) Tj
+ET
+0.08 0.35 0.48 rg
+BT
+/F2 14 Tf
+50 610 Td
+(DECORATOR) Tj
+ET
+0.12 0.16 0.22 rg
+BT
+/F1 10 Tf
+50 588 Td
+(Envuelve objetos para sumar funciones sin alterar su clase. Úsalo para opciones combinables. Ventaja: flexibilidad. Límite: muchas capas.) Tj
+ET
+0.08 0.35 0.48 rg
+BT
+/F2 14 Tf
+50 505 Td
+(COMPOSITE) Tj
+ET
+0.12 0.16 0.22 rg
+BT
+/F1 10 Tf
+50 483 Td
+(Agrupa hojas y contenedores bajo una interfaz común. Úsalo en jerarquías. Ventaja: recursividad. Límite: reglas de hojas/grupos.) Tj
+ET
+0.08 0.35 0.48 rg
+BT
+/F2 14 Tf
+50 400 Td
+(BUSINESS DELEGATE) Tj
+ET
+0.12 0.16 0.22 rg
+BT
+/F1 10 Tf
+50 378 Td
+(Intermediario entre cliente y servicios de negocio. Úsalo para separar presentación. Ventaja: centraliza comunicación. Límite: delegado sobredimensionado.) Tj
+ET
+0.08 0.35 0.48 rg
+BT
+/F2 14 Tf
+50 295 Td
+(ROLE OBJECT) Tj
+ET
+0.12 0.16 0.22 rg
+BT
+/F1 10 Tf
+50 273 Td
+(Asocia roles independientes a una entidad. Úsalo con responsabilidades múltiples. Ventaja: evita herencia rígida. Límite: gestionar ciclo de vida.) Tj
+ET
+0.08 0.35 0.48 rg
+BT
+/F2 14 Tf
+50 190 Td
+(EXTENSION OBJECT) Tj
+ET
+0.12 0.16 0.22 rg
+BT
+/F1 10 Tf
+50 168 Td
+(Agrega capacidades opcionales mediante extensiones. Úsalo cuando no todos requieren lo mismo. Ventaja: modularidad. Límite: compatibilidad.) Tj
+ET
+0.35 0.40 0.48 rg
+BT
+/F1 9 Tf
+50 40 Td
+(Definicion, funcionamiento, cuando usar, ventajas y limitaciones de cada patron.) Tj
+ET
+endstream
+endobj
+4 0 obj
+<< /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 3 0 R >>
+endobj
+5 0 obj
+<< /Type /Pages /Count 1 /Kids [4 0 R] >>
+endobj
+6 0 obj
+<< /Type /Catalog /Pages 5 0 R >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000015 00000 n 
+0000000112 000000 n 
+0000000214 000000 n 
+0000002128 000000 n 
+0000002264 000000 n 
+0000002321 000000 n 
+trailer
+<< /Size 7 /Root 6 0 R >>
+startxref
+2370
+%%EOF
