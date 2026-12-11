@@ -120,3 +120,48 @@ Consulta `docs/flujo_agentico_estructurales.md` para el objetivo, entradas, etap
 **Ejecución demostrativa:** el método `main` crea el proveedor, lo envuelve con el adaptador y entrega un pedido por medio de `ClienteTienda`. La consola muestra el SKU normalizado, la cantidad y los centavos recibidos por el proveedor.
 
 **Limitación principal:** cada diferencia de interfaz debe traducirse y mantenerse en el adaptador. Si el proveedor cambia su contrato o aparecen muchos casos especiales, la capa de adaptación puede crecer y requerir pruebas adicionales.
+
+
+# Patrones estructurales complementarios y GoF (segunda entrega)
+
+Se incorporan seis casos ejecutables adicionales:
+
+| Patrón | Caso de uso |
+|---|---|
+| DTO | Convierte la entidad Usuario en UsuarioDTO. La entidad conserva la contraseña, pero el mapper solo transfiere nombre y correo; la respuesta JSON comprueba que el dato sensible no se expone. |
+| Remote Facade | Una operación de la fachada remota coordina inventario, precios y pedidos para un cliente/API. |
+| Facade | Simplifica el proceso de compra coordinando inventario, pago y envío. |
+| Proxy | Controla permisos y carga de forma diferida un reporte de ventas. |
+| Bridge | Separa tipos de notificación de los canales Correo y SMS. |
+| Flyweight | Comparte modelos de prendas y mantiene stock/sucursal como estado externo. |
+
+## Estructura adicional
+
+- Java: `src/com/berserker/dto/`, `remotefacade/`, `facade/`, `proxy/`, `bridge/` y `flyweight/`.
+- Flujo agéntico: [docs/flujo_agentico_patrones_estructurales.md](docs/flujo_agentico_patrones_estructurales.md).
+- UML: doce archivos SVG (clases y secuencia por patrón) en [docs/uml/](docs/uml/).
+- Infografía: [docs/infografia_patron.pdf](docs/infografia_patron.pdf).
+
+## Requisitos y ejecución
+
+Se requiere JDK 17 o superior. Desde la raíz del repositorio:
+
+```bash
+javac -d out $(find BerserkerPatrones/src -name "*.java")
+java -cp out com.berserker.dto.PruebaDTO
+java -cp out com.berserker.remotefacade.PruebaRemoteFacade
+java -cp out com.berserker.facade.PruebaFacade
+java -cp out com.berserker.proxy.PruebaProxy
+java -cp out com.berserker.bridge.PruebaBridge
+java -cp out com.berserker.flyweight.PruebaFlyweight
+```
+
+## Límite entre entidad y DTO
+
+La entidad pertenece al dominio y puede contener estado interno y reglas propias del modelo. El DTO pertenece al contrato de comunicación y contiene únicamente los campos simples que la interfaz/API necesita. En este ejemplo, Usuario conserva nombre, correo y contraseña; UsuarioDTO contiene solo nombre y correo. UsuarioMapper realiza la conversión explícita, por lo que la contraseña no forma parte de la respuesta serializada.
+
+Este límite reduce el acoplamiento entre el modelo interno y el formato externo, y disminuye el riesgo de exponer información privada. El costo es mantener el mapper cuando cambian los campos de la entidad o del DTO, y probar que los campos requeridos se copien y los sensibles se omitan.
+
+## Clasificación
+
+DTO y Remote Facade son patrones complementarios de transferencia/acceso remoto; Facade, Proxy, Bridge y Flyweight son patrones estructurales GoF. Los seis ejemplos se mantienen independientes y utilizan nombres y mensajes en español.
