@@ -1,0 +1,184 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R 9 0 R 11 0 R 13 0 R 15 0 R] /Count 6 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 1044 >>
+stream
+BT
+/F2 18 Tf
+65 780 Td
+(DTO - Objeto de transferencia de datos) Tj
+/F1 10 Tf
+1 0 0 1 65 738 Tm (DEFINICION: Objeto simple que transporta unicamente los datos que otra capa necesita.) Tj
+1 0 0 1 65 705 Tm (CASO BERSERKER: Usuario tiene nombre, correo y contrasena; UsuarioDTO solo expone nombre) Tj
+1 0 0 1 65 686 Tm (y correo.) Tj
+1 0 0 1 65 653 Tm (FUNCIONAMIENTO: UsuarioMapper copia de forma explicita los campos permitidos. La API) Tj
+1 0 0 1 65 634 Tm (serializa el DTO, no la entidad.) Tj
+1 0 0 1 65 601 Tm (CUANDO USARLO: Cuando una interfaz o API necesita datos sin conocer toda la entidad,) Tj
+1 0 0 1 65 582 Tm (sobre todo si hay datos sensibles.) Tj
+1 0 0 1 65 549 Tm (VENTAJAS: Reduce exposicion, desacopla contrato externo y modelo interno, controla los) Tj
+1 0 0 1 65 530 Tm (campos compartidos.) Tj
+1 0 0 1 65 497 Tm (LIMITACIONES: El mapper debe mantenerse; varios DTO pueden duplicar codigo; un mapeo) Tj
+1 0 0 1 65 478 Tm (incompleto omite datos.) Tj
+1 0 0 1 65 55 Tm (BERSERKER | Patrones estructurales | Pagina 1 de 6) Tj
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 847 >>
+stream
+BT
+/F2 18 Tf
+65 780 Td
+(Remote Facade - Fachada remota) Tj
+/F1 10 Tf
+1 0 0 1 65 738 Tm (DEFINICION: Interfaz de alto nivel para clientes que acceden desde otro proceso o) Tj
+1 0 0 1 65 719 Tm (sistema.) Tj
+1 0 0 1 65 686 Tm (FUNCIONAMIENTO: Una llamada remota coordina inventario, precios y pedidos y devuelve una) Tj
+1 0 0 1 65 667 Tm (respuesta compacta.) Tj
+1 0 0 1 65 634 Tm (CUANDO USARLO: Cuando un cliente remoto requiere varias operaciones internas en una sola) Tj
+1 0 0 1 65 615 Tm (interaccion.) Tj
+1 0 0 1 65 582 Tm (VENTAJAS: Reduce llamadas de red, oculta complejidad y centraliza el contrato remoto.) Tj
+1 0 0 1 65 549 Tm (LIMITACIONES: Puede crecer demasiado; contratos, errores, serializacion y latencia) Tj
+1 0 0 1 65 530 Tm (requieren mantenimiento.) Tj
+1 0 0 1 65 55 Tm (BERSERKER | Patrones estructurales | Pagina 2 de 6) Tj
+ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >>
+endobj
+10 0 obj
+<< /Length 803 >>
+stream
+BT
+/F2 18 Tf
+65 780 Td
+(Facade - Fachada) Tj
+/F1 10 Tf
+1 0 0 1 65 738 Tm (DEFINICION: Interfaz sencilla para utilizar un conjunto de subsistemas relacionados.) Tj
+1 0 0 1 65 705 Tm (FUNCIONAMIENTO: CompraFacade coordina inventario, pago y envio sin exponer sus detalles) Tj
+1 0 0 1 65 686 Tm (al cliente.) Tj
+1 0 0 1 65 653 Tm (CUANDO USARLO: Cuando una tarea necesita varios subsistemas y se busca simplificar el) Tj
+1 0 0 1 65 634 Tm (acceso.) Tj
+1 0 0 1 65 601 Tm (VENTAJAS: Disminuye acoplamiento del cliente, facilita el uso y concentra el flujo) Tj
+1 0 0 1 65 582 Tm (comun.) Tj
+1 0 0 1 65 549 Tm (LIMITACIONES: Puede acumular responsabilidades y ocultar operaciones avanzadas si se) Tj
+1 0 0 1 65 530 Tm (diseña mal.) Tj
+1 0 0 1 65 55 Tm (BERSERKER | Patrones estructurales | Pagina 3 de 6) Tj
+ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 12 0 R >>
+endobj
+12 0 obj
+<< /Length 820 >>
+stream
+BT
+/F2 18 Tf
+65 780 Td
+(Proxy - Representante) Tj
+/F1 10 Tf
+1 0 0 1 65 738 Tm (DEFINICION: Objeto intermediario que controla el acceso a otro objeto con una interfaz) Tj
+1 0 0 1 65 719 Tm (compatible.) Tj
+1 0 0 1 65 686 Tm (FUNCIONAMIENTO: ReporteProxy valida permisos y crea ReporteVentas solo para un usuario) Tj
+1 0 0 1 65 667 Tm (autorizado.) Tj
+1 0 0 1 65 634 Tm (CUANDO USARLO: Para control de acceso, carga diferida, registro o acceso remoto.) Tj
+1 0 0 1 65 601 Tm (VENTAJAS: Protege recursos, permite inicializacion diferida y agrega controles sin) Tj
+1 0 0 1 65 582 Tm (cambiar al cliente.) Tj
+1 0 0 1 65 549 Tm (LIMITACIONES: Agrega una capa, puede introducir latencia y exige mantener las reglas de) Tj
+1 0 0 1 65 530 Tm (acceso.) Tj
+1 0 0 1 65 55 Tm (BERSERKER | Patrones estructurales | Pagina 4 de 6) Tj
+ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 14 0 R >>
+endobj
+14 0 obj
+<< /Length 845 >>
+stream
+BT
+/F2 18 Tf
+65 780 Td
+(Bridge - Puente) Tj
+/F1 10 Tf
+1 0 0 1 65 738 Tm (DEFINICION: Separa una abstraccion de su implementacion para que ambas varien) Tj
+1 0 0 1 65 719 Tm (independientemente.) Tj
+1 0 0 1 65 686 Tm (FUNCIONAMIENTO: Avisos de pedido o promocion utilizan CanalEnvio; Correo y SMS son) Tj
+1 0 0 1 65 667 Tm (intercambiables.) Tj
+1 0 0 1 65 634 Tm (CUANDO USARLO: Cuando hay dos dimensiones que pueden crecer por separado, como aviso y) Tj
+1 0 0 1 65 615 Tm (canal.) Tj
+1 0 0 1 65 582 Tm (VENTAJAS: Evita explosion de subclases, facilita extension e intercambio de) Tj
+1 0 0 1 65 563 Tm (implementaciones.) Tj
+1 0 0 1 65 530 Tm (LIMITACIONES: Requiere diseñar abstracciones y delegacion; puede ser excesivo en) Tj
+1 0 0 1 65 511 Tm (sistemas pequenos.) Tj
+1 0 0 1 65 55 Tm (BERSERKER | Patrones estructurales | Pagina 5 de 6) Tj
+ET
+endstream
+endobj
+15 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 16 0 R >>
+endobj
+16 0 obj
+<< /Length 833 >>
+stream
+BT
+/F2 18 Tf
+65 780 Td
+(Flyweight - Peso ligero) Tj
+/F1 10 Tf
+1 0 0 1 65 738 Tm (DEFINICION: Comparte objetos con estado intrinseco repetido para reducir consumo de) Tj
+1 0 0 1 65 719 Tm (memoria.) Tj
+1 0 0 1 65 686 Tm (FUNCIONAMIENTO: FabricaModelos comparte modelo, color y talla; cada registro conserva) Tj
+1 0 0 1 65 667 Tm (stock y sucursal.) Tj
+1 0 0 1 65 634 Tm (CUANDO USARLO: Cuando existen muchas instancias similares y gran parte de sus datos) Tj
+1 0 0 1 65 615 Tm (puede compartirse.) Tj
+1 0 0 1 65 582 Tm (VENTAJAS: Reduce duplicacion y memoria; centraliza la creacion de objetos compartidos.) Tj
+1 0 0 1 65 549 Tm (LIMITACIONES: Separa estado intrinseco y extrinseco; aumenta complejidad y exige) Tj
+1 0 0 1 65 530 Tm (controlar el estado.) Tj
+1 0 0 1 65 55 Tm (BERSERKER | Patrones estructurales | Pagina 6 de 6) Tj
+ET
+endstream
+endobj
+xref
+0 17
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000148 00000 n 
+0000000218 00000 n 
+0000000293 00000 n 
+0000000429 00000 n 
+0000001525 00000 n 
+0000001661 00000 n 
+0000002559 00000 n 
+0000002696 00000 n 
+0000003551 00000 n 
+0000003689 00000 n 
+0000004561 00000 n 
+0000004699 00000 n 
+0000005596 00000 n 
+0000005734 00000 n 
+trailer
+<< /Size 17 /Root 1 0 R >>
+startxref
+6619
+%%EOF
