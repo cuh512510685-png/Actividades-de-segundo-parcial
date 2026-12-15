@@ -1,0 +1,23 @@
+name: Berserker CI
+on:
+  push:
+    branches: [main, berserker-entrega-inicial]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Compilar
+        run: bash Berserker/03_Software/scripts/build.sh
+      - name: Ejecutar 13 pruebas
+        run: bash Berserker/03_Software/scripts/test.sh
+      - name: Verificar JAR
+        run: printf 'camiseta\n' | java -jar Berserker/03_Software/build/dist/berserker.jar | grep '399.00'
