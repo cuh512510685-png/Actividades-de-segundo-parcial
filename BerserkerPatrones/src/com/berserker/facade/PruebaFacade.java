@@ -10,6 +10,10 @@ public class PruebaFacade {
         private final Pago pago = new Pago();
         private final Envio envio = new Envio();
         void comprar(String codigo, int cantidad, double total) {
+            // Se valida antes de llamar a los subsistemas para no cobrar ni enviar pedidos inválidos.
+            if (codigo == null || codigo.isBlank()) throw new IllegalArgumentException("El código es obligatorio.");
+            if (cantidad < 1) throw new IllegalArgumentException("La cantidad debe ser mayor que cero.");
+            if (!(total > 0)) throw new IllegalArgumentException("El total debe ser mayor que cero.");
             if (inventario.hayExistencia(codigo, cantidad) && pago.cobrar(total)) {
                 envio.programar(codigo);
                 System.out.println("Compra finalizada correctamente.");
