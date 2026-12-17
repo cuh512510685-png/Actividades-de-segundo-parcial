@@ -28,7 +28,7 @@ La aplicación solicita una prenda. Ejemplos admitidos: `camiseta`, `playera`, `
 `FabricaPrendas` define el método abstracto `crearPrenda()`; las fábricas concretas crean los productos que implementan `Prenda`. El cliente trabaja con la abstracción del producto.
 
 ## Calidad
-La suite local incluida contiene 13 casos (CP01–CP13). En la integración continua se compila con JDK 17, se ejecutan las pruebas y se verifica la salida del JAR. Los resultados del pipeline deben consultarse en la pestaña **Actions** del repositorio; no se consideran aprobados hasta que exista una ejecución registrada.
+La suite local incluida contiene 16 casos (CP01–CP16). En la integración continua se compila con JDK 17, se ejecutan las pruebas y se verifica la salida del JAR. Los resultados del pipeline deben consultarse en la pestaña **Actions** del repositorio; no se consideran aprobados hasta que exista una ejecución registrada.
 
 ## Entregables y pendientes
 Consulta `PENDIENTES.md` antes de entregar. La documentación y los artefactos existentes deben completarse con validación de una persona, capturas reales, video demostrativo y evidencias de colaboración.

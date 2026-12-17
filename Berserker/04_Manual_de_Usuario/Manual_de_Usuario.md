@@ -23,6 +23,7 @@ El sistema analiza la solicitud, selecciona una fábrica, crea la prenda, verifi
 ## Errores frecuentes
 - Solicitud vacía: introduce el nombre de una prenda.
 - Tipo no reconocido: utiliza uno de los términos admitidos.
+- Más de una prenda en la misma solicitud: escribe solo una y repite la ejecución para la otra.
 - `java` no se reconoce: instala Java 17+ y configura PATH.
 
 ## Limitaciones

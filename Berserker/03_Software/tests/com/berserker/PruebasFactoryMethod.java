@@ -26,6 +26,9 @@ public class PruebasFactoryMethod {
         comprobar("CP11", falla(() -> a.analizar(null)));
         comprobar("CP12", falla(() -> new FlujoAgentico().ejecutar("zapatos")));
         comprobar("CP13", falla(() -> s.seleccionarFabrica(null)));
+        comprobar("CP14", falla(() -> a.analizar("una camiseta y una sudadera")));
+        comprobar("CP15", falla(() -> new FlujoAgentico().ejecutar("sudadera y pantalón")));
+        comprobar("CP16", "camiseta".equals(a.analizar("una camiseta tipo playera")));
         System.out.println("Aprobadas: " + ok + "/" + total);
         if (ok != total) System.exit(1);
     }

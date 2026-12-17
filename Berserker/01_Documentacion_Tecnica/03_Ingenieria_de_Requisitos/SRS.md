@@ -35,7 +35,7 @@ El sistema reconoce camiseta/playera, pantalón y sudadera; selecciona una fábr
 - Java 17 o superior.
 
 ## 7. Trazabilidad
-RF01: AgenteAnalizador / CP01–CP04. RF02: AgenteSelector / CP05. RF03: fábricas / CP06. RF04: AgenteVerificador / CP07–CP08. RF05: FlujoAgentico / CP09. RF06: analizador y selector / CP10–CP13. RNF02 queda pendiente de evidencia de ejecución CI.
+RF01: AgenteAnalizador / CP01–CP04. RF02: AgenteSelector / CP05. RF03: fábricas / CP06. RF04: AgenteVerificador / CP07–CP08. RF05: FlujoAgentico / CP09. RF06: analizador y selector / CP10–CP13. Regla «una prenda por solicitud»: analizador / CP14–CP16. RNF02 queda pendiente de evidencia de ejecución CI.
 
 ## 8. Validación pendiente
 Los requisitos se derivan del enunciado académico y de la implementación recibida. Falta una validación documentada con un usuario/representante del cliente; no se afirma que se haya realizado.
