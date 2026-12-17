@@ -1,6 +1,8 @@
 package com.berserker.objectpool;
 import java.util.ArrayDeque;
+import java.util.HashSet;
 import java.util.Queue;
+import java.util.Set;
 
 /** Object Pool: reutiliza objetos en lugar de crearlos continuamente. */
 public class PruebaObjectPool {
@@ -11,11 +13,20 @@ public class PruebaObjectPool {
     }
     static class PoolBolsas {
         private final Queue<BolsaEmpaque> disponibles = new ArrayDeque<>();
+        private final Set<BolsaEmpaque> prestadas = new HashSet<>();
         private int siguiente = 1;
         BolsaEmpaque obtener() {
-            return disponibles.isEmpty() ? new BolsaEmpaque(siguiente++) : disponibles.remove();
+            BolsaEmpaque bolsa = disponibles.isEmpty() ? new BolsaEmpaque(siguiente++) : disponibles.remove();
+            prestadas.add(bolsa);
+            return bolsa;
         }
-        void liberar(BolsaEmpaque bolsa) { disponibles.add(bolsa); }
+        /** Solo acepta bolsas prestadas por este pool; evita entregar la misma a dos clientes. */
+        void liberar(BolsaEmpaque bolsa) {
+            if (!prestadas.remove(bolsa)) {
+                throw new IllegalArgumentException("La bolsa no está en préstamo: " + bolsa);
+            }
+            disponibles.add(bolsa);
+        }
     }
     public static void main(String[] args) {
         PoolBolsas pool = new PoolBolsas();
