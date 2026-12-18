@@ -1,0 +1,19 @@
+name: Validacion Berserker
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verificar archivos
+        run: |
+          test -f README.md
+          test -f 03_Software/index.html
+      - name: Verificar JavaScript
+        run: |
+          sed -n '/<script>/,/<\/script>/p' 03_Software/index.html | sed '1d;$d' > /tmp/app.js
+          node --check /tmp/app.js
