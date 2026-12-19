@@ -1,0 +1,15 @@
+# Java
+*.class
+*.jar
+Berserker/03_Software/build/
+Berserker/build/
+
+# IDE y sistema
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Secretos locales
+.env
+*.local

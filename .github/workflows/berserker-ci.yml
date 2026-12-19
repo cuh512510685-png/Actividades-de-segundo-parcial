@@ -1,0 +1,45 @@
+name: Berserker CI
+
+on:
+  push:
+    branches: [main, "entrega/**"]
+    tags: ["v*"]
+    paths:
+      - "Berserker/**"
+      - ".github/workflows/berserker-ci.yml"
+  pull_request:
+    paths:
+      - "Berserker/**"
+      - ".github/workflows/berserker-ci.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Berserker
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configurar JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Compilar y analizar
+        run: bash 03_Software/scripts/build.sh
+      - name: Ejecutar pruebas
+        run: bash 03_Software/scripts/test.sh
+      - name: Verificar ejecución del JAR
+        run: |
+          output=$(printf "camiseta\n" | java -jar 03_Software/build/dist/berserker.jar)
+          echo "$output"
+          echo "$output" | grep -F "399.00 MXN"
+      - name: Publicar GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" Berserker/03_Software/build/dist/berserker.jar --generate-notes
